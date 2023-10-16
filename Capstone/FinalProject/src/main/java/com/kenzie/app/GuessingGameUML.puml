@@ -1,0 +1,61 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+'
+'autonumber
+'
+'Alice -> Bob: Authentication Request
+'Bob --> Alice: Authentication Response
+'
+'Alice -> Bob: Another authentication Request
+'Alice <-- Bob: another authentication Response
+title Classes - Guessing Game UML Diagram
+
+class Application {
+    + main(args:String[])
+    + score: int
+    + random: Random
+    + scanner: Scanner
+    + correctGuesses: ArrayList<String>
+    + incorrectGuesses: ArrayList<String>
+    + usedClues: ArrayList<Integer>
+}
+
+class Category {
+    - canon:boolean
+    - title:String
+    - id:int
+}
+
+class Clues {
+    - question:String
+    - answer:String
+    - id:int
+    - value:int
+    - categoryid:int
+    - gameid:int
+    - invalidcount:int
+    - canon:boolean
+    - game:Game
+    - category:Category
+}
+
+Clues <|.. CluesDTO
+
+class CluesDTO {
+- clues:List<Clues>
+}
+
+
+class CustomHttpClient {
+    + sendGet():String
+}
+
+class Game {
+    - aired:String
+    - canon:boolean
+}
+Application ..|> CustomHttpClient
+Application ..|> CluesDTO
+Clues --|> Category
+Clues --|> Game
+@enduml
